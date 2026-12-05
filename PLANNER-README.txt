@@ -58,7 +58,9 @@ export/import and reload restoration. Current narrow viewport had no page-wide
 horizontal overflow; the version strip scrolls horizontally by design.
 
 Submission status
-Local working prototype. Actual PyCharm implementation, test-runner and
-debugger activity is recorded in JETBRAINS-DEVELOPMENT.txt. Public repository,
-deployment, public video and project submission are still outstanding.
+Working desktop and public browser prototype. Actual PyCharm implementation, test-runner and
+debugger activity is recorded in JETBRAINS-DEVELOPMENT.txt.
+Repository: https://github.com/chaser940428-pixel/draft-desk
+Public demo: https://draft-desk-fearless-audit.ip112.chatgpt.site
+Public video and project submission are still outstanding.
 No user study or verified competitive novelty has been completed.

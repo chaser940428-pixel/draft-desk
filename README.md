@@ -2,6 +2,9 @@
 
 Change an early draft decision. Inspect which later plans conflict and why.
 
+[Open the public demo](https://draft-desk-fearless-audit.ip112.chatgpt.site)
+· [Source code](https://github.com/chaser940428-pixel/draft-desk)
+
 Coaches author their own series plans. Every edit creates a separate revision;
 later actions stay visible. Full Fearless checks trace prior champion picks
 across both teams. Standard mode resets availability between games.
