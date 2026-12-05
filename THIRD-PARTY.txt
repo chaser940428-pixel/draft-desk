@@ -1,0 +1,16 @@
+The MIT license covers the original Draft Desk application code.
+Third-party names and bundled runtime retain their respective rights/licenses.
+
+Champion names and identifiers
+Riot Data Dragon 16.23.1, retrieved 2026-12-05.
+https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion.json
+No champion artwork, GRID data or professional match datasets are bundled.
+Draft Desk is an independent project and is not endorsed by Riot Games.
+
+Browser Python runtime
+Pyodide 314.0.8, pinned distribution from:
+https://cdn.jsdelivr.net/pyodide/v314.0.8/full/
+https://pyodide.org/en/stable/usage/downloading-and-deploying.html
+Its original LICENSE is distributed in runtime/LICENSE. CPython and standard
+library license texts remain included in the upstream runtime/standard library.
+runtime/provenance.json records the exact downloaded file hashes.

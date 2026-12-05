@@ -1,0 +1,32 @@
+Actual JetBrains development record — 2026-12-05
+
+Scope
+The original planner prototype was built outside JetBrains. PyCharm was then
+used for a meaningful new feature: conflict differences between immutable
+series plans. This record does not attribute the original prototype to PyCharm.
+
+Observed work
+Opened the cloud9-draft project in PyCharm. Entered the implementation of
+impact_audit.py through its source editor, saved it, and verified the saved file.
+The module distinguishes introduced, absent, unchanged and changed-source
+issues while keeping current readiness and pending games separate.
+Selected the existing local Python 3.13 interpreter in the IDE.
+Opened test_impact_audit.py and ran the file through PyCharm's test runner.
+The Run panel showed 7 tests passed, 7 tests total, exit code 0.
+Debugged the same test configuration with a breakpoint on test line 15.
+Execution stopped in test_new_conflict_names_target_and_source. Stepped over
+the impact_delta call to line 16 and expanded the result dictionary.
+The debugger showed one introduced picked-in-earlier-game issue, target Game 3
+action 7, source Game 1 action 7; resolved and unchanged were empty lists.
+Resumed execution. No historical IDE usage or IDE project files were fabricated.
+
+Other work
+Backend integration, browser integration, HTTP tests and packaging were edited
+outside the IDE. The 7 core tests also cover moved/additional causes, source
+order independence, restored choices, unchanged issues and incomplete plans.
+Browser checks confirmed 1 new, 1 absent, and 1 changed-source scenarios.
+
+Evidence limits
+This is a dated textual record of observed editor/runner/debugger activity.
+An edited public demonstration video has not yet been recorded or uploaded.
+No IDE runtime version is asserted; only the observed product name PyCharm.

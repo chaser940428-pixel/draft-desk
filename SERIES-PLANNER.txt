@@ -1,0 +1,55 @@
+Series planner core — scope and acceptance contract
+
+Purpose
+Track changes to manually authored series plans. The coach supplies decisions.
+The system checks recorded rule constraints; it makes no strategic judgment.
+Completing this core is not evidence of a competitive advantage or user impact.
+
+Rules fixed before implementation
+1. One revision is one hypothetical series path, containing 1–5 games.
+2. Revisions are immutable snapshots. Editing or restoring creates a revision.
+   Parent and sibling plans retain all their content, including illegal intents.
+3. Mutually exclusive branches NEVER share a union of used champions.
+4. Full Fearless excludes all previous games' picks for both teams. Bans do
+   not carry forward. Standard mode has no cross-game champion exclusions.
+5. First-pick team is explicit and independent of map side. Each game uses
+   the existing 20-action tournament sequence. Ban passes are allowed.
+6. Report each rule conflict with target game/action and source game/action.
+   Retain subsequent steps instead of silently deleting them.
+7. An incomplete or conflicted earlier game leaves later games conditional.
+   No-conflicts-found in an incomplete plan does not mean the series is ready.
+   Recorded invalid picks remain diagnostic dependencies, not legal results.
+8. Catalog IDs must be known. JSON round trips preserve snapshots, differences
+   and source locations. Catalog names are display labels, not role claims.
+
+Acceptance cases
+Change G1 action 7 to a champion planned in G3: show G3 conflict pointing at G1.
+Revert that change: original and conflicted snapshots remain; new plan is clean.
+Use the same new champion in separate sibling branches: neither blocks the other.
+Ban a champion in G1 then pick it in G3: no cross-game conflict.
+Pick a champion in G1 then ban it in G2: flag the already-excluded champion.
+Leave G1 unfinished: G2/G3 are conditional, even without local conflicts.
+Export/import: preserve all comparisons and conflict diagnostics exactly.
+
+Run
+python -m unittest -v test_series_planner
+python series_planner.py <workspace.json> --revision 2
+
+Current boundaries
+The Python core is used by planner_app.py and its English browser interface.
+Run launch_planner.pyw or outputs/cloud9-draft/啟動方案管理.cmd.
+It does not enforce series win/loss termination, roster or player mastery,
+role feasibility, strategic quality, timer penalties, or event-specific overrides.
+"Ready" means the recorded drafts satisfy only the stated rule checks.
+Plans for G4/G5 are hypothetical if the series might finish earlier.
+No GRID data, external account, or JetBrains development evidence is used.
+The interface uses public Riot Data Dragon 16.23.1 champion names.
+The prior scoring prototype and its frozen evaluation sources are unchanged.
+
+Competition evidence
+DraftBook already advertises branching, comparisons and automatic Fearless bans.
+Impact tracing is a candidate differentiation, not established novelty.
+Public documentation review on 2026-12-05 could not confirm its absence there.
+https://draftbook.lol/features
+https://draftbook.lol/changelog
+https://cloud9.devpost.com/rules
